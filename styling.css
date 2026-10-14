@@ -1,28 +1,38 @@
 body {
     font-size: 7.5vh;
+    font-family: "Roboto", sans-serif; 
     width: 98vw;
     height: 98vh;
+    background-color: #909090;
 }
 
 button {
     font-size: 7.5vh;
+    width: 7.5vh;
     border-width: .5vh;
     border-style: solid;
     border-color: black;
+    background-color: gray;
 }
 
 .listItem {
 
     border-style: solid;
-    border-width: .5vh;
+    border-width: .25vh;
     border-style: solid;
     border-color: black;
 
     padding-left: 1vw;
     padding-right: 1vw;
-    padding-top: .1vh;
+    padding-top: .5vh;
     padding-bottom: .5vh;
 
+    background-color: whitesmoke;
+
+}
+
+.headerTable {
+    width: 98vw; 
 }
 
 .listTable {
@@ -30,5 +40,12 @@ button {
     padding-top: 10vh;
     margin:0 auto; 
 
+}
+
+
+.IObuttons {
+
+    text-align: right;
+    width:1%
 
 }
