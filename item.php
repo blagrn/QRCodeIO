@@ -7,7 +7,7 @@
 <html >
 <head>
 
-    <link rel="stylesheet" href="styling.css?v=2">
+    <link rel="stylesheet" href="styling.css?v=4">
 
 </head>
 <body>
@@ -52,6 +52,11 @@
         <tr>
             <td>
                 <button type="button" class="detailButtons"> View Related Orders </button>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <button type="button" class="detailButtons"> Delete Item </button>
             </td>
         </tr>
 

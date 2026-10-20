@@ -7,7 +7,7 @@
 <html >
 <head>
 
-    <link rel="stylesheet" href="styling.css">
+    <link rel="stylesheet" href="styling.css?=v5">
 
 </head>
 <body>

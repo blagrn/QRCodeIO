@@ -7,7 +7,7 @@
 <html >
 <head>
 
-    <link rel="stylesheet" href="styling.css">
+    <link rel="stylesheet" href="styling.css?=1">
 
 </head>
 <body>
@@ -34,7 +34,7 @@
     <table class="listTable">
         <tr>
             <td>
-                <div class="listItem">Item 1</div> 
+                <div class="listItem">Item Name 1</div> 
             </td>
             <td>
                 <button type="button">..</button>
@@ -42,7 +42,7 @@
         </tr>
         <tr>
             <td>
-                <div class="listItem">Item 2</div> 
+                <div class="listItem">Item Name 2</div> 
             </td>
             <td>
                 <button type="button">..</button>

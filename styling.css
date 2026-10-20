@@ -1,5 +1,5 @@
 body {
-    font-size: 7.5vh;
+    font-size: max(5vh, 5vw);
     font-family: "Roboto", sans-serif; 
     width: 98vw;
     height: 98vh;
@@ -7,9 +7,9 @@ body {
 }
 
 button {
-    font-size: 7.5vh;
-    width: 7.5vh;
-    border-width: .5vh;
+    font-size: max(5vh, 5vw);
+    width: max(5vh, 5vw);
+    border-width: max(.5vh, .55vw);
     border-style: solid;
     border-color: black;
     background-color: gray;
@@ -17,8 +17,9 @@ button {
 
 .listItem {
 
+    font-size: max(5vh, 5vw);
     border-style: solid;
-    border-width: .25vh;
+    border-width: max(.25vh, .25vw);
     border-style: solid;
     border-color: black;
 
@@ -44,10 +45,10 @@ button {
 
 .itemDescription {
 
-    font-size: 3vh; 
-    width:60vw; 
+    font-size: max(3vh, 3vw); 
+    width:80vw; 
     border-style: solid;
-    border-width: .25vh; 
+    border-width: max(.25vh, .25vw); 
     border-style: solid; 
     border-color: black; 
 
@@ -61,7 +62,7 @@ button {
 }
 
 .detailButtons {
-    font-size: 3vh; 
+    font-size: max(3vh, 3vw); 
     width: auto; 
 }
 
@@ -73,9 +74,9 @@ button {
 }
 
 input {
-    font-size: 3vh;
+    font-size: max(3vh, 3vw);
     border-style: solid;
-    border-width: .25vh; 
+    border-width: max(.25vh, .25vw); 
     border-style: solid; 
     border-color: black; 
 
