@@ -46,7 +46,7 @@ while ($row = $result->fetch_assoc()) {
     <table class="headerTable">
         <tr>
             <td class="IObuttons">
-                <button type="button">H</button>
+                <button type="button" onclick="window.location.href='index.php'">H</button>
             </td>
             <td>
                 <?php echo htmlspecialchars($crate_name); ?> Items

@@ -57,7 +57,7 @@ if (isset($_GET["show_orders"])) {
     <table class="headerTable">
         <tr>
             <td class="IObuttons">
-                <button type="button">H</button>
+               <button type="button" onclick="window.location.href='index.php'">H</button>
             </td>
             <td>
                 Item
