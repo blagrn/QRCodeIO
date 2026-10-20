@@ -1,9 +1,12 @@
 <?php
 
+//Connects to the database
 require_once "db.php";
 
+//Gets the crate id from the typed URL
 $crate_id = isset($_GET["crate_id"]) ? (int)$_GET["crate_id"] : 1;
 
+//Gets the items and quantities that are store in selected crate
 $sql = "
     SELECT
         crates.crate_name,
@@ -19,15 +22,18 @@ $sql = "
     WHERE crates.crate_id = ?
 ";
 
+//Prepare the query and uses crate id to find correct crate
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $crate_id);
 $stmt->execute();
 
+//Gets the result returned from database
 $result = $stmt->get_result();
 
 $items = [];
 $crate_name = "Crate";
 
+//Stores the results so they display on the page
 while ($row = $result->fetch_assoc()) {
     $crate_name = $row["crate_name"];
     $items[] = $row;
@@ -46,6 +52,8 @@ while ($row = $result->fetch_assoc()) {
     <table class="headerTable">
         <tr>
             <td class="IObuttons">
+
+            <!-- Return to home page button -->
                 <button type="button" onclick="window.location.href='index.php'">H</button>
             </td>
             <td>
@@ -63,6 +71,8 @@ while ($row = $result->fetch_assoc()) {
     
 
     <table class="listTable">
+
+        <!-- Display each item found in the crate -->
         <?php foreach ($items as $item) { ?>
     <tr>
         <td>
@@ -72,6 +82,8 @@ while ($row = $result->fetch_assoc()) {
             </div>
         </td>
         <td>
+
+            <!-- Open the item page using this items id -->
          <button type="button"
         onclick="window.location.href='item.php?item_id=<?php echo $item["item_id"]; ?>'">
     ..

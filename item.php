@@ -1,24 +1,30 @@
 <?php
 
+//Connect to database
 require_once "db.php";
 
+//Get item id from URL
 $item_id = isset($_GET["item_id"]) ? (int)$_GET["item_id"] : 0;
 
+//Get the selected item information
 $sql = "
     SELECT item_id, item_name, description
     FROM items
     WHERE item_id = ?
 ";
 
+//Prepare the query and uses item id to find the correct item
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $item_id);
 $stmt->execute();
 
+//Get the item returned from database
 $result = $stmt->get_result();
 $item = $result->fetch_assoc();
 
 $orders = [];
 
+//Get related orders when you click View Related ORders
 if (isset($_GET["show_orders"])) {
 
     $order_sql = "
@@ -33,12 +39,14 @@ if (isset($_GET["show_orders"])) {
         WHERE order_items.item_id = ?
     ";
 
+    //Run the order query using the current items id
     $order_stmt = $conn->prepare($order_sql);
     $order_stmt->bind_param("i", $item_id);
     $order_stmt->execute();
 
     $order_result = $order_stmt->get_result();
 
+    //Store related orders so it can display on page
     while ($row = $order_result->fetch_assoc()) {
         $orders[] = $row;
     }
@@ -57,6 +65,8 @@ if (isset($_GET["show_orders"])) {
     <table class="headerTable">
         <tr>
             <td class="IObuttons">
+                
+                <!-- Returns to home page button -->
                <button type="button" onclick="window.location.href='index.php'">H</button>
             </td>
             <td>
@@ -95,6 +105,8 @@ if (isset($_GET["show_orders"])) {
         </tr>
         <tr>
             <td>
+
+                <!-- Keep the item id in the url and add show_orders when button when button is clicked -->
                 <button type="button" class="detailButtons"
         onclick="window.location.href='item.php?item_id=<?php echo $item_id; ?>&show_orders=1'">
     View Related Orders
