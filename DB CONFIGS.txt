@@ -1,1 +1,80 @@
-PUT DATA BASE COMMANDS HERE SO WE CAN ALL COPY INTO OUR OWN XAMPP. 
+-- QRCodeIO Database Setup
+
+CREATE DATABASE IF NOT EXISTS qrcodeio;
+
+USE qrcodeio;
+
+
+-- User accounts
+
+CREATE TABLE IF NOT EXISTS users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    is_admin BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+
+-- Crates
+
+CREATE TABLE IF NOT EXISTS crates (
+    crate_id INT AUTO_INCREMENT PRIMARY KEY,
+    crate_name VARCHAR(100) NOT NULL
+);
+
+
+-- Inventory items
+
+CREATE TABLE IF NOT EXISTS items (
+    item_id INT AUTO_INCREMENT PRIMARY KEY,
+    item_name VARCHAR(150) NOT NULL,
+    description TEXT
+);
+
+
+-- Items in each crate
+
+CREATE TABLE IF NOT EXISTS crate_items (
+    crate_id INT NOT NULL,
+    item_id INT NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
+    notes TEXT,
+
+    PRIMARY KEY (crate_id, item_id),
+
+    FOREIGN KEY (crate_id)
+        REFERENCES crates(crate_id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (item_id)
+        REFERENCES items(item_id)
+        ON DELETE CASCADE
+);
+
+
+-- Orders
+
+CREATE TABLE IF NOT EXISTS orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_name VARCHAR(150) NOT NULL,
+    order_notes TEXT
+);
+
+
+-- Items connected to orders
+
+CREATE TABLE IF NOT EXISTS order_items (
+    order_id INT NOT NULL,
+    item_id INT NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
+
+    PRIMARY KEY (order_id, item_id),
+
+    FOREIGN KEY (order_id)
+        REFERENCES orders(order_id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (item_id)
+        REFERENCES items(item_id)
+        ON DELETE CASCADE
+);
