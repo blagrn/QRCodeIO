@@ -1,3 +1,8 @@
+<?php
+    
+    //PHP WILL PROCESS DATABASE AND GENERATE listTable elements
+
+?>
 <!DOCTYPE html>
 <html >
 <head>

@@ -42,10 +42,47 @@ button {
 
 }
 
+.itemDescription {
+
+    font-size: 3vh; 
+    width:60vw; 
+    border-style: solid;
+    border-width: .25vh; 
+    border-style: solid; 
+    border-color: black; 
+
+    padding-left: 1vw;
+    padding-right: 1vw;
+    padding-top: .5vh;
+    padding-bottom: .5vh;
+
+    background-color: whitesmoke;
+    
+}
+
+.detailButtons {
+    font-size: 3vh; 
+    width: auto; 
+}
 
 .IObuttons {
 
     text-align: right;
     width:1%
 
+}
+
+input {
+    font-size: 3vh;
+    border-style: solid;
+    border-width: .25vh; 
+    border-style: solid; 
+    border-color: black; 
+
+    padding-left: 1vw;
+    padding-right: 1vw;
+    padding-top: .5vh;
+    padding-bottom: .5vh;
+
+    background-color: whitesmoke;
 }
