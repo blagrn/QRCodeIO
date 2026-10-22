@@ -74,6 +74,7 @@ button {
 }
 
 input {
+
     font-size: max(3vh, 3vw);
     border-style: solid;
     border-width: max(.25vh, .25vw); 
@@ -86,4 +87,21 @@ input {
     padding-bottom: .5vh;
 
     background-color: whitesmoke;
+}
+
+textarea {
+
+    font-size: max(3vh, 3vw);
+    border-style: solid;
+    border-width: max(.25vh, .25vw); 
+    border-style: solid; 
+    border-color: black; 
+
+    padding-left: 1vw;
+    padding-right: 1vw;
+    padding-top: .5vh;
+    padding-bottom: .5vh;
+
+    background-color: whitesmoke;
+
 }

@@ -1,6 +1,29 @@
 <?php
     
+    include "db.php"; 
     //PHP WILL PROCESS DATABASE AND GENERATE listTable elements
+
+    $query = "Select * from crates"; 
+    $stmt = mysqli_query($conn, $query); 
+
+    $html = ""; 
+    while ($row = $stmt->fetch_assoc()) {
+        $html .= "
+        <tr>
+            <td>
+                <div class='listItem'>".$row["crate_name"]."</div> 
+            </td>
+            <td>
+                <button type='submit' name='drate_id' value='".$row["crate_id"]."'>..</button>
+            </td>
+        </tr>
+
+        "; 
+    }
+
+
+
+
 
 ?>
 <!DOCTYPE html>
@@ -32,22 +55,9 @@
     
 
     <table class="listTable">
-        <tr>
-            <td>
-                <div class="listItem">Crate 1</div> 
-            </td>
-            <td>
-                <button type="button">..</button>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <div class="listItem">Crate 2</div> 
-            </td>
-            <td>
-                <button type="button">..</button>
-            </td>
-        </tr>
+        <form action="crateitems.php" method="GET">
+            <?=$html?>
+        </form>
     </table>
 
 </body>
