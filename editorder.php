@@ -32,7 +32,7 @@
                 <button type="button">H</button>
             </td>
             <td>
-                Orders
+                Edit Order
             </td>
             <td class="IObuttons">
                 <button type="button">I</button>

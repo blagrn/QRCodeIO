@@ -8,13 +8,17 @@
 
     $html = ""; 
     while ($row = $stmt->fetch_assoc()) {
+
+        $crate_name = htmlspecialchars($row["crate_name"]); 
+        $crate_id = htmlspecialchars($row["crate_id"]); 
+
         $html .= "
         <tr>
             <td>
-                <div class='listItem'>".$row["crate_name"]."</div> 
+                <div class='listItem'>".$crate_name."</div> 
             </td>
             <td>
-                <button type='submit' name='drate_id' value='".$row["crate_id"]."'>..</button>
+                <button type='submit' name='crate_id' value='".$crate_id."'>..</button>
             </td>
         </tr>
 
@@ -56,7 +60,7 @@
 
     <table class="listTable">
         <form action="crateitems.php" method="GET">
-            <?=$html?>
+            <?= $html ?>
         </form>
     </table>
 

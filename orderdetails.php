@@ -30,7 +30,7 @@
                 <button type="button">H</button>
             </td>
             <td>
-                Orders
+                Order Details
             </td>
             <td class="IObuttons">
                 <button type="button">I</button>
@@ -44,27 +44,45 @@
     
 
     <table class="listTable">
+        <tr>
+            <td>
+                <div class="listItem">
+                    <?=$customername?>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="itemDescription">
+                    <?=$ordernodes?>
+                </div>
+            </td>
+        </tr>
+
         <form action="editorder.php" method="GET">
-            <tr>
-                <td>
-                    <div class="listItem">
-                        <?=$customername?>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="itemDescription">
-                        <?=$ordernodes?>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <button type="submit" class="detailButtons" name="order_id" value="<?=$_GET["order_id"]?>">Edit Order</button>
-                </td>
-            </tr>
+        <tr>
+            <td>
+                <button type="submit" class="detailButtons" name="order_id" value="<?=$_GET["order_id"]?>">Edit Order</button>
+            </td>
+        </tr>
         </form>
+
+        <form action="linkitemstoorders.php" method="POST">
+        <tr>
+            <td>
+                <button type="submit" class="detailButtons" name="order_id" value="<?=$_GET["order_id"]?>">Link Items</button>
+            </td>
+        </tr>
+        </form>
+        
+        <form action="show_items_linked_to_order.php" method="POST">
+        <tr>
+            <td>
+                <button type="submit" class="detailButtons" name="order_id" value="<?=$_GET["order_id"]?>">Show Items</button>
+            </td>
+        </tr>
+        </form>
+
     </table>
 
 </body>
