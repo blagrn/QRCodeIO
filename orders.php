@@ -30,29 +30,26 @@
 </head>
 <body>
 
-    <table class="headerTable">
-        <tr>
-            <td class="IObuttons">
-                <button type="button">H</button>
-            </td>
-            <td>
-                Orders
-            </td>
-            <td class="IObuttons">
-                <button type="button">I</button>
-            </td>
-            <td class="IObuttons">
-                <button type="button">O</button>
-            </td>
-        </tr>
-    </table>
-
-    
+    <?php 
+    //Right here you must set what the title is before including the header table
+    $title = "Orders"; 
+    include "header_top_bar.php"; 
+    ?>
 
     <table class="listTable">
+
         <form action="orderdetails.php" method="GET">
             <?=$html?>
         </form>
+
+        <form action="new_orders.php" method="POST">
+        <tr>
+            <td>
+                <button type="submit" class="detailButtons">Create Order</button>
+            </td>
+        </tr>
+        </form>
+
     </table>
 
 </body>

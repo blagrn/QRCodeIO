@@ -25,10 +25,6 @@
         "; 
     }
 
-
-
-
-
 ?>
 <!DOCTYPE html>
 <html >
@@ -39,24 +35,10 @@
 </head>
 <body>
 
-    <table class="headerTable">
-        <tr>
-            <td class="IObuttons">
-                <button type="button">H</button>
-            </td>
-            <td>
-                Crates
-            </td>
-            <td class="IObuttons">
-                <button type="button">I</button>
-            </td>
-            <td class="IObuttons">
-                <button type="button">O</button>
-            </td>
-        </tr>
-    </table>
-
-    
+    <?php 
+    $title = "Crates"; 
+    include "header_top_bar.php"; 
+    ?>
 
     <table class="listTable">
         <form action="crateitems.php" method="GET">

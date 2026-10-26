@@ -43,23 +43,11 @@
 </head>
 <body>
 
-    <table class="headerTable">
-        <tr>
-            <td class="IObuttons">
-                <button type="button">H</button>
-            </td>
-            <td>
-                Linked Items
-            </td>
-            <td class="IObuttons">
-                <button type="button">I</button>
-            </td>
-            <td class="IObuttons">
-                <button type="button">O</button>
-            </td>
-        </tr>
-    </table>
-
+    <?php 
+    //Right here you must set what the title is before including the header table
+    $title = "Linked Items"; 
+    include "header_top_bar.php"; 
+    ?>
     
     
     <table class="listTable">
