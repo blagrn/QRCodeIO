@@ -44,7 +44,18 @@
         <form action="crateitems.php" method="GET">
             <?= $html ?>
         </form>
+
+        <tr>
+            <td>
+                <a href="add_crate.php">
+                    <button type="submit" class="detailButtons">Add Crate</button>
+                </a>
+            </td>
+        </tr>
+
     </table>
+
+    
 
 </body>
 
