@@ -48,24 +48,11 @@
 </head>
 <body>
 
-    <table class="headerTable">
-        <tr>
-            <td class="IObuttons">
-                <button type="button">H</button>
-            </td>
-            <td>
-                Items
-            </td>
-            <td class="IObuttons">
-                <button type="button">I</button>
-            </td>
-            <td class="IObuttons">
-                <button type="button">O</button>
-            </td>
-        </tr>
-    </table>
-
-    
+    <?php
+// Set the page title before loading the header
+$title = "Items";
+include "header_top_bar.php";
+?>    
     
     <table class="listTable">
         <form action="itemlist.php" method="POST">

@@ -68,26 +68,11 @@ if (isset($_POST["show_orders"])) {
 </head>
 <body>
 
-    <table class="headerTable">
-        <tr>
-            <td class="IObuttons">
-                
-                <!-- Returns to home page button -->
-               <button type="button" onclick="window.location.href='index.php'">H</button>
-            </td>
-            <td>
-                Item
-            </td>
-            <td class="IObuttons">
-                <button type="button">I</button>
-            </td>
-            <td class="IObuttons">
-                <button type="button">O</button>
-            </td>
-        </tr>
-    </table>
-
-    
+    <?php
+// Set the page title before loading the header
+$title = "Item";
+include "header_top_bar.php";
+?>    
 
     <table class="listTable">
         <tr>

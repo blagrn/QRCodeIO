@@ -14,7 +14,9 @@
                 <?= $title ?>
             </td>
             <td class="IObuttons">
-                <button type="button">I</button>
+                <a href="itemlist.php">
+                    <button type="button">I</button>
+                </a>
             </td>
             <td class="IObuttons">
                 <a href = "orders.php">
