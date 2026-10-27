@@ -28,6 +28,12 @@ $stmt->execute();
 $result = $stmt->get_result();
 $item = $result->fetch_assoc();
 
+// Stop if the selected item does not exist
+if (!$item) {
+    echo "<h1>ERROR: ITEM NOT FOUND</h1>";
+    exit();
+}
+
 $orders = [];
 
 // Get related orders when you click View Related Orders
@@ -94,7 +100,7 @@ include "header_top_bar.php";
                 <!-- Send the current item ID to the edit item page -->
 <form action="edititem.php" method="POST">
     <button type="submit" name="item_id" value="<?php echo $item_id; ?>" class="detailButtons">
-        Edit Description
+        Edit Item Information
     </button>
 </form>
 </td>

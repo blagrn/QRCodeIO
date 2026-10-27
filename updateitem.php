@@ -3,25 +3,26 @@
 // Connect to database
 require_once "db.php";
 
-// Check that the item ID and description were sent to this page
-if (!isset($_POST["item_id"]) || !isset($_POST["description"])) {
-    echo "<h1>ERROR: ITEM ID OR DESCRIPTION WAS NOT SET HERE</h1>";
+// Check that the item information was sent to this page
+if (!isset($_POST["item_id"]) || !isset($_POST["item_name"]) || !isset($_POST["description"])) {
+    echo "<h1>ERROR: ITEM INFORMATION WAS NOT SET HERE</h1>";
     exit();
 }
 
-// Get the item ID and updated description
+// Get the updated item information
 $item_id = (int)$_POST["item_id"];
+$item_name = $_POST["item_name"];
 $description = $_POST["description"];
 
-// Update the item's description in the database
+// Update the item's name and description in the database
 $sql = "
     UPDATE items
-    SET description = ?
+    SET item_name = ?, description = ?
     WHERE item_id = ?
 ";
 
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("si", $description, $item_id);
+$stmt->bind_param("ssi", $item_name, $description, $item_id);
 $stmt->execute();
 
 ?>

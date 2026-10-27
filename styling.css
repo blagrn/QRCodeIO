@@ -129,3 +129,16 @@ textarea {
     background-color: whitesmoke;
 
 }
+
+.editItemName {
+
+    font-size: max(5vh, 5vw);
+    width: 80vw;
+
+}
+
+.auto-grow {
+
+    width: 80vw;
+    
+}

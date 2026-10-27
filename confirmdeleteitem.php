@@ -26,6 +26,12 @@ $stmt->execute();
 $result = $stmt->get_result();
 $item = $result->fetch_assoc();
 
+// Stop if the selected item does not exist
+if (!$item) {
+    echo "<h1>ERROR: ITEM NOT FOUND</h1>";
+    exit();
+}
+
 ?>
 
 <!DOCTYPE html>

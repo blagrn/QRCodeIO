@@ -26,6 +26,12 @@ $stmt->execute();
 $result = $stmt->get_result();
 $item = $result->fetch_assoc();
 
+// Stop if the selected item does not exist
+if (!$item) {
+    echo "<h1>ERROR: ITEM NOT FOUND</h1>";
+    exit();
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -45,24 +51,23 @@ $item = $result->fetch_assoc();
         <table class="listTable">
 
             <tr>
-                <td>
-                    <div class="listItem">
-                        <?php echo htmlspecialchars($item["item_name"]); ?>
-                    </div>
-                </td>
-            </tr>
+    <td>
+       <!-- Allow the item's name to be changed -->
+<input type="text" class="editItemName" name="item_name" value="<?php echo htmlspecialchars($item["item_name"]); ?>">
+ </td>
+</tr>
 
+<tr>
+    <td>
+        <!-- Allow the item's description to be changed -->
+        <textarea class="auto-grow" name="description"><?php echo htmlspecialchars($item["description"]); ?></textarea>
+    </td>
+</tr>
             <tr>
                 <td>
-                    <textarea class="auto-grow" name="description"><?php echo htmlspecialchars($item["description"]); ?></textarea>
-                </td>
-            </tr>
-
-            <tr>
-                <td>
-                    <!-- Send the item ID with the updated description -->
+                   <!-- Send the item ID with the updated information -->
                     <button type="submit" name="item_id" value="<?php echo $item_id; ?>" class="detailButtons">
-                        Save Description
+                        Save Changes
                     </button>
                 </td>
             </tr>
