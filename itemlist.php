@@ -79,9 +79,10 @@
             </tr>
         </form> 
 
-        <form action="" method="POST"> <!-- CONNECT THIS TO ITEM VIEWER. -->
-        <?= $html ?>
-        </form>
+        <!-- Send the selected item ID to the item details page -->
+<form action="item.php" method="POST">
+    <?= $html ?>
+</form>
 
     </table>
 

@@ -1,10 +1,16 @@
 <?php
 
-//Connect to database
+// Connect to database
 require_once "db.php";
 
-//Get item id from URL
-$item_id = isset($_GET["item_id"]) ? (int)$_GET["item_id"] : 0;
+// Check that an item ID was sent to this page
+if (!isset($_POST["item_id"])) {
+    echo "<h1>ERROR: ITEM ID WAS NOT SET HERE</h1>";
+    exit();
+}
+
+// Get the selected item ID
+$item_id = (int)$_POST["item_id"];
 
 //Get the selected item information
 $sql = "
@@ -24,8 +30,8 @@ $item = $result->fetch_assoc();
 
 $orders = [];
 
-//Get related orders when you click View Related ORders
-if (isset($_GET["show_orders"])) {
+// Get related orders when you click View Related Orders
+if (isset($_POST["show_orders"])) {
 
     $order_sql = "
         SELECT
@@ -100,21 +106,40 @@ if (isset($_GET["show_orders"])) {
         </tr>
         <tr>
             <td>
-                <button type="button" class="detailButtons"> Edit Description </button>
-            </td>
+                <!-- Send the current item ID to the edit item page -->
+<form action="edititem.php" method="POST">
+    <button type="submit" name="item_id" value="<?php echo $item_id; ?>" class="detailButtons">
+        Edit Description
+    </button>
+</form>
+</td>
         </tr>
         <tr>
             <td>
 
-                <!-- Keep the item id in the url and add show_orders when button when button is clicked -->
-                <button type="button" class="detailButtons"
-        onclick="window.location.href='item.php?item_id=<?php echo $item_id; ?>&show_orders=1'">
-    View Related Orders
-</button>
+              <!-- Show or hide the orders related to this item -->
+<form action="item.php" method="POST">
+    <?php if (isset($_POST["show_orders"])) { ?>
+
+        <button type="submit" class="detailButtons">
+            Hide Related Orders
+        </button>
+
+    <?php } else { ?>
+
+        <button type="submit" class="detailButtons" name="show_orders" value="1">
+            View Related Orders
+        </button>
+
+    <?php } ?>
+
+    <input type="hidden" name="item_id" value="<?php echo $item_id; ?>">
+</form>
+
             </td>
         </tr>
         
-<?php if (isset($_GET["show_orders"])) { ?>
+<?php if (isset($_POST["show_orders"])) { ?>
 
     <?php if (count($orders) > 0) { ?>
 
