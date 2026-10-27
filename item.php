@@ -172,7 +172,12 @@ if (isset($_POST["show_orders"])) {
 
  <tr>
             <td>
-                <button type="button" class="detailButtons"> Delete Item </button>
+                <!-- Send the selected item to the delete confirmation page -->
+<form action="confirmdeleteitem.php" method="POST">
+    <button type="submit" name="item_id" value="<?php echo $item_id; ?>" class="detailButtons">
+        Delete Item
+    </button>
+</form>
             </td>
         </tr>
 
