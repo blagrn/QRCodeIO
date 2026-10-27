@@ -18,16 +18,20 @@
             $item_name = htmlspecialchars($row["item_name"]); 
             $item_id = htmlspecialchars($row["item_id"]);
 
+            // Display each linked item with an option to remove it
             $html .= "
-                <tr>
-                    <td>
-                        <div class='listItem'>".$item_name."</div> 
-                    </td>
-                    <td>
-                        <button type='submit' name='item_id' value='"."$item_id"."'>...</button>
-                    </td>
-                </tr>
-            ";
+    <tr>
+        <td>
+            <div class='listItem'>".$item_name."</div> 
+        </td>
+        <td>
+            <form action='confirmunlinkitem.php' method='POST'>
+                <input type='hidden' name='order_id' value='".$order_id."'>
+                <button type='submit' name='item_id' value='".$item_id."'>-</button>
+            </form>
+        </td>
+    </tr>
+";
         }
     } else {
         exit();

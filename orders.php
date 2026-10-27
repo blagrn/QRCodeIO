@@ -14,8 +14,7 @@
                 <div class='listItem'>".$row["customer_name"]."</div> 
             </td>
             <td>
-                <button type='submit' name='order_id' value='".$row["order_id"]."'>..</button>
-            </td>
+                <button type='submit' class='moreButton' name='order_id' value='".$row["order_id"]."'>...</button>            </td>
         </tr>
         "; 
     }

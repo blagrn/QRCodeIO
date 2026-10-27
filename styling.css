@@ -13,6 +13,11 @@ button {
     border-style: solid;
     border-color: black;
     background-color: gray;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
 }
 
 .listItem {
@@ -141,4 +146,10 @@ textarea {
 
     width: 80vw;
     
+}
+
+.moreButton {
+
+    width: max(6vh, 6vw);
+
 }

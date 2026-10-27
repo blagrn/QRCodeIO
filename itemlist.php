@@ -32,8 +32,7 @@
                     <div class='listItem'>".$item_name."</div> 
                 </td>
                 <td>
-                    <button type='submit' name='item_id' value='"."$item_id"."'>..</button>
-                </td>
+                    <button type='submit' class='moreButton' name='item_id' value='"."$item_id"."'>...</button>                </td>
             </tr>
         ";
     }
