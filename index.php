@@ -41,7 +41,7 @@
     ?>
 
     <table class="listTable">
-        <form action="crateitems.php" method="GET">
+        <form action="crate_details.php" method="GET">
             <?= $html ?>
         </form>
 
