@@ -8,20 +8,31 @@
     $query = ""; 
     if ( isset( $_POST["search_value"] ) ) {
         $search_value = htmlspecialchars($_POST["search_value"]); 
+        $search_value = "%".$search_value."%"; 
 
+        /*
         $query = "select * 
                     from items 
                     where description like '%".$search_value."%' 
                     or item_name like '%".$search_value."%'"; 
-    } else {
-        $query = "select * from items"; 
-    }
-    
+        */
 
-    $stmt = mysqli_query($conn, $query); 
+        $stmt = mysqli_prepare($conn, "select * from items where description like ? or item_name like ? " ); 
+        mysqli_stmt_bind_param($stmt, 'ss', $search_value, $search_value); 
+        $stmt->execute(); 
+
+        $result = $stmt->get_result(); 
+        
+
+    } else {
+
+        $query = "select * from items"; 
+        $result = mysqli_query($conn, $query); 
+
+    }
 
     $html = ""; 
-    while ($row = $stmt->fetch_assoc()) {
+    while ($row = $result->fetch_assoc()) {
 
         $item_name = htmlspecialchars($row["item_name"]); 
         $item_id = htmlspecialchars($row["item_id"]);
@@ -32,7 +43,8 @@
                     <div class='listItem'>".$item_name."</div> 
                 </td>
                 <td>
-                    <button type='submit' class='moreButton' name='item_id' value='"."$item_id"."'>...</button>                </td>
+                    <button type='submit' class='moreButton' name='item_id' value='"."$item_id"."'>...</button>  
+                </td>
             </tr>
         ";
     }
