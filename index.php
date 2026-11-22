@@ -1,5 +1,7 @@
 <?php
     
+    include "check_login_status.php"; 
+
     include "db.php"; 
     //PHP WILL PROCESS DATABASE AND GENERATE listTable elements
 

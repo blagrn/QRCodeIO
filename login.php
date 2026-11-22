@@ -1,9 +1,10 @@
 <?php
 
+//Check if there was an error from a previous login attempt. 
 if ( isset($iserror) ) {
     $error = "
             <tr>
-                <td class='itemDescription'>
+                <td class='itemDescription' style='background-color: red;'>
                     INVALID LOGIN
                 </td>
             </tr>
