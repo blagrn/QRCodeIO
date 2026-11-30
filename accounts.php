@@ -25,7 +25,7 @@ include "check_login_status.php";
             </td>
         </tr>
 
-        <form action="" method="POST">
+        <form action="create_account.php" method="POST">
         <tr>
             <td>
                 <button type="submit" class="detailButtons">Create Account</button>
