@@ -1,5 +1,6 @@
 <?php
 
+    include "check_login_status.php"; 
     include "db.php"; 
 
     if ( isset($_POST["crate_name"]) ) {

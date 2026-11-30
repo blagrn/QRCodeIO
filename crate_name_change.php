@@ -1,5 +1,6 @@
 <?php
-
+    include "check_login_status.php"; 
+    
     $crate_id = ""; 
     $crate_name = ""; 
     if (isset($_POST["crate_id"]) && isset ($_POST["crate_name"]) ) {

@@ -1,6 +1,6 @@
 <?php 
 
-
+include "check_login_status.php"; 
 include "db.php"; 
 if ( isset( $_POST["order_id"] ) && isset( $_POST["item_id"] ) ) {
 

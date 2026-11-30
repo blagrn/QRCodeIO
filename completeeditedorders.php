@@ -1,5 +1,6 @@
 <?php
 
+    include "check_login_status.php"; 
     include "db.php"; 
 
     if ( isset($_POST["order_id"]) && isset($_POST["customer_name"]) && isset($_POST["order_notes"]) ) {
@@ -8,7 +9,6 @@
         $stmt = mysqli_query($conn, $query); 
 
         require "orders.php"; 
-
     }
 
 ?>

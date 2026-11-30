@@ -1,7 +1,7 @@
 <?php
     
+    include "check_login_status.php"; 
     //this fils is the page that allows a User to view all items. 
-
     include "db.php"; 
 
     //check if the user is saerching for an item or looking for a list of all of them

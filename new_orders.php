@@ -1,3 +1,6 @@
+<?php
+include "check_login_status.php"; 
+?>
 <!DOCTYPE html>
 <html >
 <head>

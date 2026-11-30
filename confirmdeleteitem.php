@@ -1,5 +1,6 @@
 <?php
 
+include "check_login_status.php"; 
 // Connect to database
 require_once "db.php";
 

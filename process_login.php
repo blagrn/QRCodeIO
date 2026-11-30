@@ -22,6 +22,8 @@ if ( isset( $_POST["username"] ) && isset( $_POST["password"] ) ) {
 
         session_start(); 
         $_SESSION["user_id"] = $row["user_id"]; 
+        $_SESSION["username"] = $row["username"]; 
+        $_SESSION["isadmin"] = $row["is_admin"];
 
         include "index.php"; 
         exit(); 
@@ -34,7 +36,7 @@ if ( isset( $_POST["username"] ) && isset( $_POST["password"] ) ) {
     }
 
 } else {
-    include "login.php"; 
+    header("Location: login.php");
 }
 
 ?>

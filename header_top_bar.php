@@ -23,6 +23,10 @@
             <a href="orders.php">
                 <button type="button">O</button>
             </a>
+
+            <a href="accounts.php">
+                <button type="button">A</button>
+            </a>
         </td>
     </tr>
 </table>

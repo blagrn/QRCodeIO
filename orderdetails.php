@@ -1,5 +1,7 @@
 <?php
     
+    include "check_login_status.php"; 
+
     $customername = ""; 
     $ordernotes = ""; 
     if (isset ( $_GET["order_id"] ) ) {

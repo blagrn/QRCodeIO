@@ -1,5 +1,5 @@
 <?php
-
+    include "check_login_status.php"; 
     $cratename = ""; 
     if (isset ( $_GET["crate_id"] ) ) {
 
