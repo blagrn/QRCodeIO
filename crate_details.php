@@ -67,6 +67,15 @@
         </tr>
         </form>
 
+                <!-- Opens the QR code page for this crate -->
+        <form action="crate_qr.php" method="GET">
+        <tr>
+            <td>
+                <button type="submit" class="detailButtons" name="crate_id" value="<?= $crate_id ?>">View QR Code</button>
+            </td>
+        </tr>
+        </form>
+
         <form action="delete_crate.php" method="POST">
         <tr>
             <td>
