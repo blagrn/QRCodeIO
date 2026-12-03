@@ -56,12 +56,18 @@ if ( isset($iserror) ) {
         </tr>
         <tr>
             <td>
-                <input type="text" name="password">
+                <input type="password" name="password">
             </td>
         </tr>
         <tr>
             <td>
-                <button type="submit" class="detailButtons">Submit</button>
+                <?php 
+                if ( isset($_GET["crate_id"]) ) {
+                    echo '<button type="submit" class="detailButtons" name="crate_id" value="'.htmlspecialchars(  $_GET["crate_id"]  ).'">Submit</button>';
+                } else {
+                    echo '<button type="submit" class="detailButtons">Submit</button>';
+                }
+                ?>
             </td>
         </tr>
     </table>

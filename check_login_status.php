@@ -5,7 +5,12 @@ if (session_status() == PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION["user_id"]) || !isset($_SESSION["username"])  || !isset($_SESSION["isadmin"])  ) {
-    header("Location: login.php");
+
+    if (isset($_GET["crate_id"])) {
+        header("Location: login.php?crate_id=".$_GET["crate_id"]); 
+    } else {
+        header("Location: login.php"); 
+    }
     exit(); 
 }
 

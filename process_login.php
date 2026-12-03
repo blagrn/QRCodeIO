@@ -25,8 +25,13 @@ if ( isset( $_POST["username"] ) && isset( $_POST["password"] ) ) {
         $_SESSION["username"] = $row["username"]; 
         $_SESSION["isadmin"] = $row["is_admin"];
 
-        include "index.php"; 
-        exit(); 
+        if ( !empty($_POST["crate_id"]) ) {
+            header("Location: crate_details.php?crate_id=".urlencode(  $_POST["crate_id"])  ); 
+            exit(); 
+        } else {
+            header("Location: index.php");
+            exit(); 
+        }
 
     } else {
         
