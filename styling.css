@@ -228,3 +228,54 @@ textarea {
     margin-top: 15px;
     }
 }
+
+
+/*About this page*/
+.aboutThisTitle {
+    font-size: 36px;
+    text-align: center;
+    vertical-align: middle;
+    width:100%; 
+    column-span: 3;
+}
+
+.aboutThisSubtitle {
+    padding-top: 2vh;
+    font-size: 24px;
+    text-align: center;
+    vertical-align: middle;
+    width:100%; 
+    column-span: 3;
+}
+
+.picTable {
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+.picRow {
+    padding-top: 5vh;
+    text-align: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 24px;
+}
+
+.pics{
+    height: 30vh;
+}
+
+.linksBox {
+    width: 800px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 18px;
+    border: 4px solid black; 
+    text-align: center;
+    align-items: center;
+    margin: auto;
+}
+
+.links {
+    padding-left: 30px;
+}
